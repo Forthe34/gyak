@@ -1,0 +1,8 @@
+Okos kávéautomata - teljes csomag
+
+okos_kavautomata.html     - grafikus változat (nyisd meg böngészőben)
+kv_automata_teljes.js     - 1. és 2. feladat megoldása egy fájlban (node kv_automata_teljes.js)
+kv_automata_feladat2.js   - csak a 2. feladat megoldása
+feladat1_leiras.txt       - 1. feladat leírása
+feladat1_sablon.txt       - 1. feladat kódsablonja
+feladat2_leiras.txt       - 2. feladat leírása

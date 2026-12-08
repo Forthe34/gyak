@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Okos kávéautomata</title>
+<meta name="claude:search" content="Egyszerű magyar nyelvű kávéautomata weboldal. Italkódot és méretet lehet választani, egyenleget megadni, majd a Fizetés gombra a program kiírja az árat és a megmaradt egyenleget. Iskolai programozási feladat (switch utasítás).">
+
+</head>
+<body>
+<h1>Okos kávéautomata</h1>
+
+<label for="ital">Italkód</label>
+<select id="ital">
+  <option value="K1">K1 - Espresso (450 Ft)</option>
+  <option value="K2" selected>K2 - Cappuccino (650 Ft)</option>
+  <option value="T1">T1 - Zöld tea (400 Ft)</option>
+  <option value="X9">X9 - (érvénytelen kód)</option>
+</select>
+
+<label for="meret">Méret</label>
+<select id="meret">
+  <option value="S">S (+0 Ft)</option>
+  <option value="M">M (+150 Ft)</option>
+  <option value="L" selected>L (+300 Ft)</option>
+  <option value="XL">XL (ismeretlen)</option>
+</select>
+
+<label for="egyenleg">Egyenleg (Ft)</label>
+<input id="egyenleg" type="number" value="1000">
+
+<button id="gomb">Fizetés</button>
+
+<div id="eredmeny"></div>
+
+<script>
+function fizetes() {
+  let italKod = document.getElementById("ital").value;
+  let meret = document.getElementById("meret").value;
+  let egyenleg = Number(document.getElementById("egyenleg").value);
+  let ar = 0;
+  let kiir = "";
+
+  // 1. switch: alapár
+  switch (italKod) {
+    case "K1":
+      kiir += "Választott ital: Espresso<br>";
+      ar = 450;
+      break;
+    case "K2":
+      kiir += "Választott ital: Cappuccino<br>";
+      ar = 650;
+      break;
+    case "T1":
+      kiir += "Választott ital: Zöld tea<br>";
+      ar = 400;
+      break;
+    default:
+      kiir += "Érvénytelen italkód!<br>";
+  }
+
+  // 2. switch: méret felár
+  if (ar > 0) {
+    switch (meret) {
+      case "S":
+      case "kicsi":
+        break;
+      case "M":
+      case "kozepes":
+        ar += 150;
+        break;
+      case "L":
+      case "nagy":
+        ar += 300;
+        break;
+      default:
+        kiir += "Ismeretlen méret, alapértelmezett (S) mérettel számolunk.<br>";
+    }
+
+    // fizetés ellenőrzése
+    kiir += "Fizetendő összeg: " + ar + " Ft<br>";
+
+    if (egyenleg >= ar) {
+      egyenleg -= ar;
+      kiir += "Megmaradt egyenleg: " + egyenleg + " Ft";
+      document.getElementById("egyenleg").value = egyenleg;
+    } else {
+      kiir += "Nincs elég egyenleged!<br>";
+      kiir += "Hiányzik még: " + (ar - egyenleg) + " Ft";
+    }
+  }
+
+  document.getElementById("eredmeny").innerHTML = kiir;
+  console.log(kiir.replaceAll("<br>", "\n"));
+}
+
+document.getElementById("gomb").addEventListener("click", fizetes);
+</script>
+</body>
+</html>
